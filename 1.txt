@@ -1,0 +1,201 @@
+user Input:多通道波形可视化系统的数据流我看得有点绕。你帮我整理一下：数据是怎么从MockDataGenerator生成，经过哪些处理步骤，最后渲染到PlotWidget上的？那个交错数组是什么意思，为什么要用这种格式？QThread和Signal的跨线程通信是怎么工作的？还有那个50kHz采样率和10Hz刷新率是怎么配合的？
+
+将回答整理在 md 文件中放在docs下
+
+我来帮你分析这个多通道波形可视化系统的数据流。首先让我探索一下项目结构和相关代码。
+
+        
+            
+toolName: todo_write
+            
+status: success
+          
+Todos updated: 6 items
+          
+
+        
+            
+toolName: view_folder
+            
+status: success
+          
+/Users/vance/project/mineProject/gsb2/projects/label-02639
+          
+让我读取关键的源代码文件来分析数据流：
+
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/src/data_generator.py
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/src/plot_widget.py
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/src/config.py
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/src/main_window.py
+          
+让我更新任务状态并继续分析：
+
+
+
+        
+            
+toolName: todo_write
+            
+status: success
+          
+Todos updated: 6 items
+          
+让我检查一下docs目录的结构：
+
+
+
+
+        
+            
+toolName: view_folder
+            
+status: success
+          
+/Users/vance/project/mineProject/gsb2/projects/label-02639/docs
+          
+现在我已经收集了所有需要的信息，让我更新任务状态并开始编写文档：
+
+
+
+
+        
+            
+toolName: todo_write
+            
+status: success
+          
+Todos updated: 6 items
+          
+现在让我创建详细的文档：
+
+
+
+
+        
+            
+toolName: Write
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/docs/data_flow_analysis.md
+          
+changes: undefined
+          
+文档已成功创建。让我更新任务状态：
+
+
+
+
+        
+            
+toolName: todo_write
+            
+status: success
+          
+Todos updated: 6 items
+          
+我已经完成了对多通道波形可视化系统数据流的详细分析，并整理成了文档。
+
+## 文档位置
+
+文档已保存在：[docs/data_flow_analysis.md](file:///Users/vance/project/mineProject/gsb2/projects/label-02639/docs/data_flow_analysis.md)
+
+## 文档内容概览
+
+文档包含以下6个主要部分：
+
+### 1. 整体数据流概览
+- 数据流架构图
+- 7个步骤的详细表格总结
+
+### 2. 数据生成：MockDataGenerator
+- 类结构与核心属性
+- 线程主循环 `run()` 方法分析
+- `_generate_interleaved_packet()` 数据生成逻辑
+
+### 3. 交错数组格式详解
+- 什么是交错数组（可视化图示）
+- **为什么使用交错数组的4个核心理由**：
+  1. 硬件采集设备的原生格式
+  2. 内存连续性与缓存效率
+  3. NumPy切片的高效性（O(1)视图操作）
+  4. 与现有代码库的兼容性
+- 交错数组 vs 独立数组的性能对比表
+
+### 4. QThread与Signal跨线程通信
+- 为什么需要多线程（GUI线程限制）
+- 线程架构图
+- Signal-Slot机制详解（定义、发送、连接、执行）
+- **线程安全的关键设计**：
+  1. 禁止在后台线程操作GUI
+  2. NumPy数组的引用计数机制（图示）
+  3. 线程的安全启动与停止
+- 完整的通信时序图
+
+### 5. 50kHz采样率与10Hz刷新率的配合机制
+- 核心概念解析
+- 为什么要分离采样率和刷新率（问题场景 + 解决方案）
+- 数学关系推导
+- 数据流的时间配合图示
+- 滚动窗口配置
+- **性能优势分析**：
+  1. 减少渲染次数（5000倍）
+  2. 利用硬件加速
+  3. 平滑动画效果
+- 数据完整性保证
+
+### 6. 数据处理与渲染流程
+- PlotWidget架构图（4层架构）
+- 步骤1：数据接收与拆分
+- 步骤2：环形缓冲区管理（图示 + 代码）
+- 步骤3：波形渲染（索引重排图示）
+- **性能优化关键点**：
+  1. 使用 `setData()` 批量更新
+  2. NumPy视图而非副本
+  3. 预分配的环形缓冲区
+
+## 关键问题的快速答案
+
+| 问题 | 答案 |
+|------|------|
+| 数据怎么从生成到渲染？ | 后台线程生成交错数组 → Signal发送到事件队列 → GUI线程接收 → 拆分通道 → 写入环形缓冲区 → 批量渲染 |
+| 交错数组是什么？ | `[v1_0, v2_0, v3_0, v4_0, v1_1, v2_1, ...]` 按采样点交替存储的一维数组 |
+| 为什么用交错数组？ | 匹配硬件格式、内存连续缓存友好、NumPy切片O(1)拆分、兼容性好 |
+| QThread+Signal怎么工作？ | 后台线程emit信号 → Qt事件队列缓冲 → GUI线程事件循环取出 → 调用槽函数（QueuedConnection） |
+| 50kHz和10Hz怎么配合？ | 50kHz采样 = 每通道50000点/秒，10Hz刷新 = 每100ms批量渲染一次，每包5000点，完美配合 |

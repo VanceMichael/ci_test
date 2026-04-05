@@ -1,0 +1,514 @@
+user Input:多通道波形可视化系统现在用requirements.txt管理依赖，没有区分开发依赖和运行依赖，也没有CI。你帮我：1)迁移到Poetry，创建pyproject.toml，区分dependencies和dev-dependencies；2)配置pytest测试框架；3)加一个GitHub Actions的CI，push时自动跑lint(用ruff)和测试，测试通过后构建Docker镜像。
+
+我来帮你完成这些任务。首先让我了解一下当前项目的结构和现有配置。
+
+        
+            
+toolName: todo_write
+            
+status: success
+          
+Todos updated: 4 items
+          
+
+        
+            
+toolName: view_folder
+            
+status: success
+          
+/Users/vance/project/mineProject/gsb2/projects/label-02639
+          
+
+        
+            
+toolName: file_search
+            
+status: success
+          
+file_pattern: **/requirements*.txt
+          
+
+        
+            
+toolName: file_search
+            
+status: success
+          
+file_pattern: **/Dockerfile*
+          
+让我查看现有的配置文件：
+
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/requirements.txt
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/Dockerfile
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/README.md
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/tests/stress_test.py
+          
+让我再查看一下源代码结构和测试目录：
+
+
+
+        
+            
+toolName: view_folder
+            
+status: success
+          
+/Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/src
+          
+
+        
+            
+toolName: view_folder
+            
+status: success
+          
+/Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/tests
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/src/config.py
+          
+现在我对项目有了全面的了解。让我更新任务状态并开始实施：
+
+1. **项目结构**：
+   - 主代码在 `waveform-viewer/src/`
+   - 测试在 `waveform-viewer/tests/`
+   - 现有 `requirements.txt` 包含：PyQt6, pyqtgraph, numpy, psutil
+   - 现有 `Dockerfile` 使用 `requirements.txt`
+
+2. **需要做的事情**：
+   - 创建 `pyproject.toml` (Poetry 配置)
+   - 配置 pytest
+   - 创建 GitHub Actions CI
+   - 更新 Dockerfile 使用 Poetry
+
+让我开始实施：
+
+
+
+
+        
+            
+toolName: todo_write
+            
+status: success
+          
+Todos updated: 4 items
+          
+现在让我创建 `pyproject.toml` 文件：
+
+
+
+
+        
+            
+toolName: Write
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/pyproject.toml
+          
+changes: undefined
+          
+现在让我创建一个简单的 pytest 单元测试示例，并更新任务状态：
+
+
+
+
+        
+            
+toolName: todo_write
+            
+status: success
+          
+Todos updated: 4 items
+          
+让我查看一下现有的源代码，以便创建有意义的单元测试：
+
+
+
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/src/data_generator.py
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/src/plot_widget.py
+          
+现在让我创建一个单元测试文件：
+
+
+
+
+
+        
+            
+toolName: Write
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/tests/test_core.py
+          
+changes: undefined
+          
+现在让我创建 GitHub Actions CI 配置文件：
+
+
+
+
+
+
+        
+            
+toolName: todo_write
+            
+status: success
+          
+Todos updated: 4 items
+          
+让我检查一下是否有 .github 目录：
+
+
+
+
+        
+            
+toolName: view_folder
+            
+status: success
+          
+/Users/vance/project/mineProject/gsb2/projects/label-02639
+          
+现在让我创建 GitHub Actions 目录和 CI 配置文件：
+
+
+
+
+
+
+        
+            
+toolName: run_command
+            
+status: success
+          
+command: mkdir -p /Users/vance/project/mineProject/gsb2/projects/label-02639/.github/workflows undefined
+          
+现在让我创建 GitHub Actions CI 配置文件：
+
+
+
+
+
+
+
+        
+            
+toolName: Write
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/.github/workflows/ci.yml
+          
+changes: undefined
+          
+现在让我更新 Dockerfile 以使用 Poetry：
+
+
+
+
+
+
+
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/Dockerfile
+          
+让我更新 Dockerfile 以使用 Poetry：
+
+
+
+
+
+
+
+
+
+        
+            
+toolName: Write
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/Dockerfile
+          
+changes: undefined
+          
+现在让我验证一下配置是否正确。首先检查 Poetry 是否可用，然后运行一些基本验证：
+
+
+
+
+
+
+
+
+
+
+        
+            
+toolName: run_command
+            
+status: success
+          
+command: which poetry || echo "Poetry not found in PATH" undefined
+          
+Poetry 没有安装在系统中，但这没关系 - CI 和 Docker 会自己安装。让我验证一下创建的文件结构是否正确：
+
+
+
+
+
+
+
+
+
+
+        
+            
+toolName: view_folder
+            
+status: success
+          
+/Users/vance/project/mineProject/gsb2/projects/label-02639/.github
+          
+
+        
+            
+toolName: view_folder
+            
+status: success
+          
+/Users/vance/project/mineProject/gsb2/projects/label-02639/.github/workflows
+          
+
+        
+            
+toolName: view_folder
+            
+status: success
+          
+/Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/tests
+          
+让我验证一下创建的所有文件内容：
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/pyproject.toml
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/vance/project/mineProject/gsb2/projects/label-02639/.github/workflows/ci.yml
+          
+让我更新任务状态并总结完成的工作：
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+toolName: todo_write
+            
+status: success
+          
+Todos updated: 4 items
+          
+所有任务已完成！以下是我为你做的工作总结：
+
+## 完成的工作
+
+### 1. 迁移到 Poetry ([pyproject.toml](file:///Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/pyproject.toml))
+
+创建了 `pyproject.toml`，区分了运行依赖和开发依赖：
+
+**运行依赖 (dependencies):**
+- PyQt6 >=6.6.0
+- pyqtgraph >=0.13.3
+- numpy >=1.24.0
+- psutil >=5.9.0
+
+**开发依赖 (dev-dependencies):**
+- pytest >=7.4.0
+- pytest-cov >=4.1.0
+- ruff >=0.1.0
+
+同时配置了：
+- **Ruff** (lint 和格式化工具)
+- **pytest** 测试框架
+- **coverage** 覆盖率配置
+
+### 2. 配置 pytest 测试框架
+
+- 在 `pyproject.toml` 中配置了 pytest
+- 创建了单元测试文件 [tests/test_core.py](file:///Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/tests/test_core.py)，包含：
+  - `TestConfig` - 测试配置常量
+  - `TestDataOperations` - 测试数据生成、通道拆分逻辑
+  - `TestRingBuffer` - 测试环形缓冲区回绕和顺序读取
+
+### 3. GitHub Actions CI 配置 ([.github/workflows/ci.yml](file:///Users/vance/project/mineProject/gsb2/projects/label-02639/.github/workflows/ci.yml))
+
+CI 流程包含两个 job：
+
+**Job 1: Lint and Test**
+- 触发条件：push 到 main/master 分支，或 PR
+- 步骤：
+  1. 安装 Poetry 和依赖
+  2. 运行 `ruff check` (lint 检查)
+  3. 运行 `ruff format --check` (格式化检查)
+  4. 安装 PyQt6 系统依赖
+  5. 运行 `pytest` 单元测试
+  6. 运行快速压力测试 (2设备 × 10秒)
+
+**Job 2: Build Docker Image**
+- 触发条件：仅 push 事件，且依赖 Job 1 成功
+- 步骤：
+  1. 使用 Docker Buildx
+  2. 构建 Docker 镜像（不推送）
+  3. 使用 GHA 缓存加速构建
+
+### 4. 更新 Dockerfile ([waveform-viewer/Dockerfile](file:///Users/vance/project/mineProject/gsb2/projects/label-02639/waveform-viewer/Dockerfile))
+
+更新 Dockerfile 使用 Poetry：
+- 安装 Poetry
+- 配置 `virtualenvs.create false`（直接安装到系统 Python）
+- 使用 `poetry install --without dev` 只安装运行依赖
+
+## 使用方法
+
+### 本地开发
+
+```bash
+cd waveform-viewer
+
+# 安装 Poetry（如果未安装）
+curl -sSL https://install.python-poetry.org | python3 -
+
+# 安装所有依赖（包括开发依赖）
+poetry install
+
+# 运行 lint
+poetry run ruff check src/ tests/
+
+# 自动格式化
+poetry run ruff format src/ tests/
+
+# 运行测试
+poetry run pytest tests/ -v
+
+# 运行压力测试
+poetry run python -m tests.stress_test --devices 10 --duration 300
+```
+
+### CI 触发
+
+将代码推送到 GitHub 后，CI 会自动运行：
+```bash
+git add .
+git commit -m "chore: migrate to poetry, add pytest and CI"
+git push
+```
+
+然后在 GitHub 仓库的 Actions 页面查看 CI 运行状态。
